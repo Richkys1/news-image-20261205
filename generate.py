@@ -89,10 +89,10 @@ def draw_lead(draw):
     draw.text((40, 98), "MIDDLE EAST  \u00b7  STRAIT OF HORMUZ",
               font=strong(20), fill=CRIMSON)
     y = draw_para(draw, 40, 126, "F-16 DOWN NEAR HORMUZ; PILOT RESCUED",
-                  serif(42), INK, 560, 48)
+                  serif(42), INK, 560, 46)
     deck = ("A U.S. fighter jet went down near the Strait of Hormuz "
             "on Friday. A U.S. drone boat recovered the pilot.")
-    y = draw_para(draw, 40, y + 12, deck, regular(19), INK, 560, 25)
+    y = draw_para(draw, 40, y + 12, deck, regular(19), INK, 560, 24)
     stat = "1 JET DOWN  \u00b7  1 PILOT RESCUED"
     face = strong(20)
     stat_w = draw.textlength(stat, font=face)
@@ -100,6 +100,11 @@ def draw_lead(draw):
     stat_y = y + 14
     assert stat_y + 20 <= 396, "stat line runs into the divider: %d" % stat_y
     draw.text((40, stat_y), stat, font=face, fill=CRIMSON)
+    why_y = stat_y + 32
+    draw.text((40, why_y), "WHY IT MATTERS", font=strong(15), fill=CRIMSON)
+    why = "A fifth of the world's seaborne oil passes through here."
+    end_y = draw_para(draw, 40, why_y + 20, why, regular(16), INK, 560, 21)
+    assert end_y <= 412, "why-it-matters runs into the divider: %d" % end_y
 
 
 def draw_numbers(draw):
